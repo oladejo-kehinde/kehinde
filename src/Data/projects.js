@@ -1,18 +1,58 @@
-
-import projectImg1 from '../assets/invoice.png';
-import projectImg2 from '../assets/palm-groove.png';
-import projectImg3 from '../assets/MR-B.png';
-import projectImg4 from '../assets/verified-b2b.png';
-import projectImg5 from '../assets/birthday.png';
+import projectImg1 from '../assets/Calm-waters.png'; 
+import projectImg2 from '../assets/CleanSpace.png';
+import projectImg3 from '../assets/invoice.png';
+import projectImg4 from '../assets/MR-B.png';
+import projectImg5 from '../assets/verified-b2b.png';
+import projectImg6 from '../assets/birthday.png'; 
 
 export const projects = [
   {
     id: 1,
     slug: "project-one",
-    category: "NEXUS SYSTEMS . CLIENT ONBOARDING",
-    // title: "Client Onboarding & Invoicing System",
+    category: "SPA RESERVATIONS",
+    description: "Helps customers book and manage spa appointments through WhatsApp.",
+    image: projectImg1, 
+    video: null,
+    workflowImage: null,
+    liveLink: null,
+    before: "Staff manually handle customer enquiries, check appointments, track payments and manage bookings, making the process time-consuming.",
+    after: "Customers can ask questions, book appointments and confirm payments through WhatsApp, while the system handles the booking process.",
+    whatItDoes: [
+      "Receives and understands customer messages.",
+      "Answers questions about services, prices and availability.",
+      "Helps customers book, reschedule and cancel appointments.",
+      "Verifies deposits before confirming bookings.",
+      "Keeps customer and appointment records organised."
+    ],
+    howItsBuilt: "Tools used: n8n, AI models, WhatsApp Cloud API, PostgreSQL, Paystack and webhooks."
+  },
+
+  {
+    id: 2,
+    slug: "cleanspace-services",
+    category: "CLEANING SERVICES",
+    description: "Handles cleaning service enquiries, quotation requests and booking confirmations in one streamlined process.",
+    image: projectImg2, // CleanSpace.png
+    video: null,
+    workflowImage: null,
+    liveLink: "https://cleanspace-services.lovable.app",
+    before: "Customers had to contact the business manually to enquire about services, get estimates and arrange cleaning appointments. This made handling requests and following up time-consuming.",
+    after: "Customers can view services, calculate estimates and submit requests online. The business receives organised enquiries, while customers receive quotation estimates and booking confirmations by email.",
+    whatItDoes: [
+      "Displays cleaning services and pricing.",
+      "Calculates estimates based on customer selections.",
+      "Organises quote requests and sends PDF estimates by email.",
+      "Sends booking confirmations after approval."
+    ],
+    howItsBuilt: "Lovable, n8n, Airtable, Google Docs, Google Drive, Gmail and webhooks."
+  },
+
+  {
+    id: 3,
+    slug: "project-three",
+    category: "CLIENT BILLING",
     description: "Simplifies client onboarding by generating and emailing invoices automatically.",
-    image: projectImg1,
+    image: projectImg3, // invoice.png
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -27,13 +67,13 @@ export const projects = [
     ],
     howItsBuilt: "Tools used: Make.com, online forms, Google Docs and Gmail.",
   },
+
   {
-    id: 2,
-    slug: "project-two",
-    category: "PALM GROOVE PROPERTIES . REAL ESTATE",
-    // title: "Property Inquiry & Lead Management System",
+    id: 4,
+    slug: "project-four",
+    category: "PROPERTY ENQUIRIES",
     description: "Manages high volumes of property inquiries, helping agents save time, respond faster, and track potential buyers and renters more easily.",
-    image: projectImg2,
+    image: null, // Add your Property Enquiries image here when ready
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -48,13 +88,13 @@ export const projects = [
     ],
     howItsBuilt: "Tools used: Tally, Make.com, Airtable, Gmail and Slack.",
   },
+
   {
-    id: 3,
-    slug: "project-three",
-    category: "CLIENT ENQUIRY FLOW . CONSULTING",
-    // title: "Client Inquiry & Follow-Up Management",
+    id: 5,
+    slug: "project-five",
+    category: "CUSTOMER SUPPORT",
     description: "Streamlines customer inquiries and data organization, reducing manual work and helping ensure faster follow-ups.",
-    image: projectImg3,
+    image: projectImg4, // MR-B.png
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -71,13 +111,13 @@ export const projects = [
     ],
     howItsBuilt: "Tools used: Tally, Make.com, Airtable, Gmail and Slack.",
   },
+
   {
-    id: 4,
-    slug: "project-four",
+    id: 6,
+    slug: "project-six",
     category: "BUSINESS RESEARCH · B2B OUTREACH",
-    // title: "B2B Lead Research & Contact Verification",
     description: "Creates accurate, organized contact lists to help businesses reach the right decision makers and improve sales outreach.",
-    image: projectImg4,
+    image: projectImg6, // verified-b2b.png
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -91,24 +131,4 @@ export const projects = [
     ],
     howItsBuilt: "Tools used: Apollo, Bouncer and data management tools.",
   },
-//   {
-//     id: 5,
-//     slug: "project-five",
-//     category: "COMMUNITY MANAGEMENT · WORKFLOW AUTOMATION",
-//     title: "Community Birthday Reminder System",
-//     description: "Keeps track of members’ birthdays and sends reminders to help community managers celebrate members on time.",
-//     image: projectImg5,
-//     video: null,
-//     workflowImage: null,
-//     liveLink: null,
-//     before: "Remembering members' birthdays and notifying community managers depends on manually checking dates and keeping track of upcoming celebrations.",
-//     after: "Birthday information is organised and reminders are sent to help community managers keep track of upcoming celebrations.",
-//     whatItDoes: [
-//       "Stores members' birthday information.",
-//       "Checks for upcoming birthdays.",
-//       "Triggers reminders based on scheduled dates.",
-//       "Notifies the relevant community manager.",
-//     ],
-//     howItsBuilt: "Tools used: To be confirmed against the actual workflow before publishing.",
-//   },
 ];
