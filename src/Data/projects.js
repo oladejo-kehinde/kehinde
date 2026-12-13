@@ -73,6 +73,7 @@ export const projects = [
     slug: "project-four",
     category: "PROPERTY ENQUIRIES",
     description: "Manages high volumes of property inquiries, helping agents save time, respond faster, and track potential buyers and renters more easily.",
+    image: projectImg4,
     image: null, // Add your Property Enquiries image here when ready
     video: null,
     workflowImage: null,
@@ -94,7 +95,7 @@ export const projects = [
     slug: "project-five",
     category: "CUSTOMER SUPPORT",
     description: "Streamlines customer inquiries and data organization, reducing manual work and helping ensure faster follow-ups.",
-    image: projectImg4, // MR-B.png
+    image: projectImg5, // MR-B.png
     video: null,
     workflowImage: null,
     liveLink: null,
