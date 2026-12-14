@@ -2,8 +2,9 @@ import projectImg1 from '../assets/Calm-waters.png';
 import projectImg2 from '../assets/CleanSpace.png';
 import projectImg3 from '../assets/invoice.png';
 import projectImg4 from '../assets/MR-B.png';
-import projectImg5 from '../assets/verified-b2b.png';
-import projectImg6 from '../assets/birthday.png'; 
+import projectImg5 from '../assets/birthday.png'; 
+import projectImg6 from '../assets/verified-b2b.png';
+
 
 export const projects = [
   {
@@ -74,7 +75,7 @@ export const projects = [
     category: "PROPERTY ENQUIRIES",
     description: "Manages high volumes of property inquiries, helping agents save time, respond faster, and track potential buyers and renters more easily.",
     image: projectImg4,
-    image: null, // Add your Property Enquiries image here when ready
+     // Add your Property Enquiries image here when ready
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -91,27 +92,28 @@ export const projects = [
   },
 
   {
-    id: 5,
-    slug: "project-five",
-    category: "CUSTOMER SUPPORT",
-    description: "Streamlines customer inquiries and data organization, reducing manual work and helping ensure faster follow-ups.",
-    image: projectImg5, // MR-B.png
-    video: null,
-    workflowImage: null,
-    liveLink: null,
-    before: "Customer enquiries require manual collection, organisation and follow-up, making it harder to keep track of incoming requests.",
-    after: "Enquiries are captured, organised and routed automatically, reducing repetitive administrative work.",
-    whatItDoes: [
-      "Collects customer enquiries through a Tally form.",
-      "Sends submissions to Make.com through a webhook.",
-      "Stores enquiry details in Airtable.",
-      "Sends appropriate email responses.",
-      "Notifies the business owner through Slack.",
-      "Uses submitted budget information to trigger different notifications.",
-      "Sends a weekly enquiry summary.",
-    ],
-    howItsBuilt: "Tools used: Tally, Make.com, Airtable, Gmail and Slack.",
-  },
+  id: 5,
+  slug: "community-birthday-reminder",
+  category: "COMMUNITY MANAGEMENT",
+  description: "Keeps community managers informed about members' upcoming birthdays.",
+  image: projectImg5, // community-birthday.pn
+  video: null,
+  workflowImage: null,
+  liveLink: null,
+
+  before: "Community managers had to manually keep track of members' birthdays, making it easy to forget important dates and miss opportunities to celebrate members.",
+
+  after: "Birthday reminders are sent automatically, helping community managers recognise and celebrate members on time.",
+
+  whatItDoes: [
+    "Stores members' names and birthdays in Google Sheets.",
+    "Checks daily for upcoming birthdays.",
+    "Sends email reminders to community managers.",
+    "Lists members whose birthdays are approaching."
+  ],
+
+  howItsBuilt: "Tools used: Make.com, Google Sheets and Gmail."
+},
 
   {
     id: 6,

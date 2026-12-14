@@ -72,7 +72,8 @@ html {
   /* Light Theme Defaults */
   --bg-body: #f6f6f6ef;
   --text-base: #0c0c0cf1;
-  --muted-text: rgba(12, 12, 12, 0.65);
+  /* --muted-text: rgba(12, 12, 12, 0.65); */
+  --muted-text: rgba(12, 12, 12, 0.8);
   --card-bg: #ffffff;
   --surface-bg: #fafafa;
 

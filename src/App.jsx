@@ -6,7 +6,7 @@ import About from './components/About';
 import Services from './components/Services';
 import Projects from './components/Projects';
 import ProjectPage from './components/ProjectPage';
-import ToolsStack from './components/ToolsStack';
+// import ToolsStack from './components/ToolsStack';
 import Contact from './components/Contact';
 
 function ScrollManager() {
@@ -51,7 +51,7 @@ function Layout() {
             element={
               <>
                 <Hero />
-<ToolsStack />
+{/* <ToolsStack /> */}
 <Projects />
 <About />
 <Services />

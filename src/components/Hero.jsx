@@ -52,51 +52,52 @@ export const SOCIALS = [
 ];
 
 const iconLink =
-  "flex h-10 w-10 items-center justify-center rounded-full border border-primary/30 bg-card text-accent transition-all hover:bg-primary hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-card/60 text-base-text transition-colors hover:border-black/35 hover:bg-black/10 hover:text-base-text dark:border-gray-medium/20 dark:hover:border-white/35 dark:hover:bg-white/10 dark:hover:text-base-text";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-svh w-full items-center justify-center overflow-hidden px-4 pb-16 pt-24 sm:px-6 lg:px-8"
+      className="relative flex min-h-svh w-full items-center justify-center overflow-hidden bg-body px-4 pb-16 pt-24 text-base-text transition-colors duration-300 sm:px-6 lg:px-8"
     >
-      {/* Soft glow on the right, standing in for where the photo would sit */}
+      {/* Soft neutral tone on the right side */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[8%] top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-primary/10 blur-3xl lg:block"
+        className="pointer-events-none absolute right-[8%] top-1/2 hidden h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-black/[0.03] blur-3xl dark:bg-white/[0.04] lg:block"
       />
 
       <div className="relative w-full max-w-7xl text-center lg:text-left">
-      
-        {/* Name badge */}
-        <div className="mb-2">
-          <Badge>Oladejo Kehinde</Badge>
+        {/* Small greeting + short underline */}
+        <div className="mb-5 inline-flex flex-col items-center lg:items-start">
+          <span className="text-sm font-semibold tracking-wide text-base-text sm:text-base">
+            Hi, I&apos;m
+          </span>
+          <span
+            aria-hidden="true"
+            className="mt-1 h-0.5 w-7 rounded-full bg-primary"
+          />
         </div>
 
-        {/* One h1 per page; the role is part of it so search engines and screen readers read both together */}
-        <h1 className="space-y-3 font-bold uppercase leading-tight tracking-tight">
-          <span className="block text-2xl text-base-text sm:text-3xl lg:text-4xl">
-            Hi, I&apos;m Kehinde
-          </span>
-          <span className="block text-2xl text-accent sm:text-3xl lg:text-4xl">
-            Automation Specialist
-          </span>
-        </h1>
-
-        {/* Normal sentence case so the longer line stays easy to read */}
-        {/* <p className="mx-auto mt-8 max-w-xl lg:mx-0 text-base font-medium leading-relaxed text-base-text md:text-lg">
-
-        I help people and businesses save time by automating repetitive tasks and simplifying everyday work.
-        </p> */}
-        <p className="mx-auto mt-8 max-w-xl lg:mx-0 text-base font-medium leading-relaxed text-base-text md:text-lg">
-
-        I build practical automation systems that connect applications, simplify business processes, organise information and reduce repetitive work for individuals, businesses and teams.
+        {/* Name + subtitle */}
+        <div>
+          <h1 className="font-bold uppercase leading-tight tracking-tight text-2xl text-base-text sm:text-3xl lg:text-4xl">
+            Oladejo Kehinde
+          </h1>
+          <p className="mt-2 text-sm font-medium text-muted-text sm:text-base lg:text-lg">
+            Workflow Automation &amp; Virtual Assistant
           </p>
+        </div>
+
+        {/* Body copy */}
+        <p className="mx-auto mt-6 max-w-xl text-base font-normal leading-relaxed text-muted-text lg:mx-0 md:text-lg">
+          I build automations that help individuals, teams and organizations save time and do less repetitive work.
+        </p>
+
         {/* Actions */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
           <a
             href={`mailto:${EMAIL}`}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg shadow-primary/20 transition-all hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-black/25 bg-card/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-base-text transition-colors hover:border-black/35 hover:bg-black/10 hover:text-base-text dark:border-gray-medium/25 dark:hover:border-white/35 dark:hover:bg-white/10 dark:hover:text-base-text sm:text-sm"
           >
             Get in touch <span aria-hidden="true">→</span>
           </a>

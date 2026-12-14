@@ -4,7 +4,7 @@ import { Badge } from './SectionHeader';
 import { projects } from '../Data/projects.js';
 
 const backLinkClass =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-xs font-bold text-base-text transition-all hover:bg-primary hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-black/25 bg-card/60 px-5 py-2.5 text-xs font-semibold text-base-text transition-colors hover:border-black hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-text dark:border-gray-medium/25 dark:hover:border-white/35 dark:hover:bg-white/10 dark:hover:text-base-text";
 
 function FadeIn({ children, className = "" }) {
   const ref = useRef(null);
@@ -45,13 +45,15 @@ function Callout({ icon, children, accent = false }) {
     <div
       className={`flex items-start gap-3.5 rounded-2xl border p-5 sm:p-6 ${
         accent
-          ? 'border-primary/40 bg-primary/10'
-          : 'border-gray-medium/20 bg-card'
+          ? 'border-black/25 bg-surface dark:border-gray-medium/40'
+          : 'border-black/15 bg-card/60 dark:border-gray-medium/25'
       }`}
     >
-      <span className="mt-0.5 text-xl leading-none select-none" aria-hidden="true">
-        {icon}
-      </span>
+      {icon && (
+        <span className="mt-0.5 text-xl leading-none select-none" aria-hidden="true">
+          {icon}
+        </span>
+      )}
       <div className="min-w-0 flex-1 text-base leading-relaxed text-base-text">
         {children}
       </div>
@@ -95,7 +97,7 @@ export default function ProjectPage() {
         {/* Compact Video or Banner Preview */}
         {(project.video || project.image) && (
           <FadeIn className="mt-6">
-            <div className="overflow-hidden rounded-2xl border border-gray-medium/20 bg-card shadow-lg">
+            <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-lg dark:border-gray-medium/30">
               {project.video ? (
                 <iframe
                   src={project.video}
@@ -120,7 +122,7 @@ export default function ProjectPage() {
         <div className="mt-8 space-y-4">
           {project.before && (
             <FadeIn>
-              <Callout icon="">
+              <Callout>
                 <p className="font-bold text-base-text">Before</p>
                 <p className="mt-1 text-muted-text">{project.before}</p>
               </Callout>
@@ -129,7 +131,7 @@ export default function ProjectPage() {
 
           {project.after && (
             <FadeIn>
-              <Callout icon="" accent>
+              <Callout accent>
                 <p className="font-bold text-base-text">After</p>
                 <p className="mt-1 text-base-text/90">{project.after}</p>
               </Callout>
@@ -154,7 +156,7 @@ export default function ProjectPage() {
           <FadeIn className="mt-10 space-y-4">
             <h2 className="text-2xl font-bold text-base-text">How it&apos;s built</h2>
             {project.workflowImage && (
-              <div className="overflow-hidden rounded-2xl border border-gray-medium/20 bg-card shadow-md">
+              <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-md dark:border-gray-medium/30">
                 <img
                   src={project.workflowImage}
                   alt={`${project.title} workflow`}
@@ -164,7 +166,7 @@ export default function ProjectPage() {
               </div>
             )}
             {project.howItsBuilt && (
-              <Callout icon="">
+              <Callout>
                 <p className="text-base-text">{project.howItsBuilt}</p>
               </Callout>
             )}
@@ -178,7 +180,7 @@ export default function ProjectPage() {
               href={project.liveLink}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg shadow-primary/20 transition-all hover:bg-primary-shade"
+              className="inline-flex items-center gap-2 rounded-full border border-black/25 bg-card/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-base-text transition-colors hover:border-black hover:bg-black hover:text-white dark:border-gray-medium/25 dark:hover:border-white/35 dark:hover:bg-white/10 dark:hover:text-base-text sm:text-sm"
             >
               Open project <span aria-hidden="true">→</span>
             </a>
