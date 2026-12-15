@@ -46,7 +46,7 @@ export const projects = [
     category: "CLEANING SERVICES",
     description: "Handles cleaning service enquiries, quotation requests and booking confirmations in one streamlined process.",
     image: projectImg2, // CleanSpace.png
-    video: null,
+    video:"https://drive.google.com/file/d/1SlXCC9WCSvh2uUKr6GWknwICVV3uSdiQ/preview",
     workflowImages: [
       { src: csIMG1, caption: "1. CleanSpace service workflow" },
       { src: csIMG2, caption: "2. Contact information collection" },
