@@ -119,24 +119,6 @@ export default function ProjectPage() {
   </FadeIn>
 )}
 
-{/* Walkthrough Video */}
-{project.video && (
-  <FadeIn className="mt-6 space-y-2">
-    <h2 className="text-lg font-bold tracking-tight text-base-text sm:text-xl">
-      Walkthrough video
-    </h2>
-    <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-lg dark:border-gray-medium/30">
-      <iframe
-        src={project.video}
-        title={`${project.title || project.category} walkthrough`}
-        allow="autoplay; fullscreen"
-        allowFullScreen
-        className="aspect-video max-h-[360px] w-full border-0"
-      />
-    </div>
-  </FadeIn>
-)}
-
         {/* Before & After */}
         <div className="mt-8 space-y-4">
           {project.before && (
@@ -171,6 +153,24 @@ export default function ProjectPage() {
             </ul>
           </FadeIn>
         )}
+
+        {/* Walkthrough Video */}
+{project.video && (
+  <FadeIn className="mt-6 space-y-2">
+    <h2 className="text-lg font-bold tracking-tight text-base-text sm:text-xl">
+      Walkthrough video
+    </h2>
+    <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-lg dark:border-gray-medium/30">
+      <iframe
+        src={project.video}
+        title={`${project.title || project.category} walkthrough`}
+        allow="autoplay; fullscreen"
+        allowFullScreen
+        className="aspect-video max-h-[360px] w-full border-0"
+      />
+    </div>
+  </FadeIn>
+)}
 
         {/* How it's built */}
         {(project.howItsBuilt || project.workflowImage || project.workflowImages?.length > 0) && (
