@@ -1,9 +1,16 @@
 import projectImg1 from '../assets/Calm-waters.png'; 
 import projectImg2 from '../assets/CleanSpace.png';
-import projectImg3 from '../assets/invoice.png';
-import projectImg4 from '../assets/MR-B.png';
+import projectImg3 from '../assets/invoice.jpeg';
+import projectImg4 from '../assets/MR-B.jpeg';
 import projectImg5 from '../assets/birthday.png'; 
 import projectImg6 from '../assets/verified-b2b.png';
+import spaIMG1 from '../assets/whatsapp-webhook.png'; // check path: use '../assets/whatsapp-webhook.png' if inside assets
+import spaIMG2 from '../assets/payment.png';
+import spaIMG3 from '../assets/appointment-reminder.png';
+import spaIMG4 from '../assets/payment-expired.png';
+import csIMG1 from '../assets/cleanspace-workflow.png';
+import csIMG2 from '../assets/contact-workflow.png';
+import csIMG3 from '../assets/booking-confirmation.png';
 
 
 export const projects = [
@@ -13,8 +20,13 @@ export const projects = [
     category: "SPA RESERVATIONS",
     description: "Helps customers book and manage spa appointments through WhatsApp.",
     image: projectImg1, 
-    video: null,
-    workflowImage: null,
+    video: "https://drive.google.com/file/d/1csn1Y665dxFShNyR_2gOYHJh-rEtmOgU/preview",
+    workflowImages: [
+      { src: spaIMG1, caption: "1. WhatsApp message workflow" },
+      { src: spaIMG2, caption: "2. Payment link generation" },
+      { src: spaIMG3, caption: "3. Appointment reminder" },
+      { src: spaIMG4, caption: "4. Payment expired notification" },
+    ],
     liveLink: null,
     before: "Staff manually handle customer enquiries, check appointments, track payments and manage bookings, making the process time-consuming.",
     after: "Customers can ask questions, book appointments and confirm payments through WhatsApp, while the system handles the booking process.",
@@ -35,7 +47,12 @@ export const projects = [
     description: "Handles cleaning service enquiries, quotation requests and booking confirmations in one streamlined process.",
     image: projectImg2, // CleanSpace.png
     video: null,
-    workflowImage: null,
+    workflowImages: [
+      { src: csIMG1, caption: "1. CleanSpace service workflow" },
+      { src: csIMG2, caption: "2. Contact information collection" },
+      { src: csIMG3, caption: "3. Booking confirmation" },
+      // { src: csIMG4, caption: "4. Payment expired notification" },
+    ],
     liveLink: "https://cleanspace-services.lovable.app",
     before: "Customers had to contact the business manually to enquire about services, get estimates and arrange cleaning appointments. This made handling requests and following up time-consuming.",
     after: "Customers can view services, calculate estimates and submit requests online. The business receives organised enquiries, while customers receive quotation estimates and booking confirmations by email.",
@@ -53,7 +70,7 @@ export const projects = [
     slug: "project-three",
     category: "CLIENT BILLING",
     description: "Simplifies client onboarding by generating and emailing invoices automatically.",
-    image: projectImg3, // invoice.png
+    image: projectImg3, // invoice.jpeg
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -74,8 +91,7 @@ export const projects = [
     slug: "project-four",
     category: "PROPERTY ENQUIRIES",
     description: "Manages high volumes of property inquiries, helping agents save time, respond faster, and track potential buyers and renters more easily.",
-    image: projectImg4,
-     // Add your Property Enquiries image here when ready
+    image: projectImg4, // MR-B.jpeg
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -92,28 +108,24 @@ export const projects = [
   },
 
   {
-  id: 5,
-  slug: "community-birthday-reminder",
-  category: "COMMUNITY MANAGEMENT",
-  description: "Keeps community managers informed about members' upcoming birthdays.",
-  image: projectImg5, // community-birthday.pn
-  video: null,
-  workflowImage: null,
-  liveLink: null,
-
-  before: "Community managers had to manually keep track of members' birthdays, making it easy to forget important dates and miss opportunities to celebrate members.",
-
-  after: "Birthday reminders are sent automatically, helping community managers recognise and celebrate members on time.",
-
-  whatItDoes: [
-    "Stores members' names and birthdays in Google Sheets.",
-    "Checks daily for upcoming birthdays.",
-    "Sends email reminders to community managers.",
-    "Lists members whose birthdays are approaching."
-  ],
-
-  howItsBuilt: "Tools used: Make.com, Google Sheets and Gmail."
-},
+    id: 5,
+    slug: "community-birthday-reminder",
+    category: "COMMUNITY MANAGEMENT",
+    description: "Keeps community managers informed about members' upcoming birthdays.",
+    image: projectImg5, // birthday.png
+    video: null,
+    workflowImage: null,
+    liveLink: null,
+    before: "Community managers had to manually keep track of members' birthdays, making it easy to forget important dates and miss opportunities to celebrate members.",
+    after: "Birthday reminders are sent automatically, helping community managers recognise and celebrate members on time.",
+    whatItDoes: [
+      "Stores members' names and birthdays in Google Sheets.",
+      "Checks daily for upcoming birthdays.",
+      "Sends email reminders to community managers.",
+      "Lists members whose birthdays are approaching."
+    ],
+    howItsBuilt: "Tools used: Make.com, Google Sheets and Gmail."
+  },
 
   {
     id: 6,

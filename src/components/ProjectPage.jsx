@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Badge } from './SectionHeader';
 import { projects } from '../Data/projects.js';
 
 const backLinkClass =
@@ -88,42 +87,62 @@ export default function ProjectPage() {
 
         {/* Header */}
         <FadeIn className="mt-8 space-y-3">
-          <Badge>{project.category}</Badge>
-          <h1 className="break-words text-3xl font-bold leading-tight text-base-text sm:text-4xl md:text-5xl">
-            {project.title}
-          </h1>
+          <div className="inline-flex flex-col items-start">
+            <span className="text-xs font-semibold uppercase tracking-widest text-base-text">
+              {project.category}
+            </span>
+            <span
+              aria-hidden="true"
+              className="mt-1.5 h-0.5 w-10 rounded-full bg-primary"
+            />
+          </div>
+          {project.title && (
+            <h1 className="break-words text-2xl font-bold leading-tight text-base-text sm:text-3xl md:text-4xl">
+              {project.title}
+            </h1>
+          )}
         </FadeIn>
 
         {/* Compact Video or Banner Preview */}
-        {(project.video || project.image) && (
-          <FadeIn className="mt-6">
-            <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-lg dark:border-gray-medium/30">
-              {project.video ? (
-                <iframe
-                  src={project.video}
-                  title={`${project.title} walkthrough`}
-                  allow="autoplay; fullscreen"
-                  allowFullScreen
-                  className="aspect-video max-h-[320px] w-full border-0"
-                />
-              ) : (
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  decoding="async"
-                  className="aspect-[21/9] max-h-[260px] w-full object-cover"
-                />
-              )}
-            </div>
-          </FadeIn>
-        )}
+        
+        {/* Top Banner Image */}
+{project.image && (
+  <FadeIn className="mt-6">
+    <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-lg dark:border-gray-medium/30">
+      <img
+        src={project.image}
+        alt={project.title || project.category}
+        decoding="async"
+        className="aspect-[21/9] max-h-[260px] w-full object-cover"
+      />
+    </div>
+  </FadeIn>
+)}
+
+{/* Walkthrough Video */}
+{project.video && (
+  <FadeIn className="mt-6 space-y-2">
+    <h2 className="text-lg font-bold tracking-tight text-base-text sm:text-xl">
+      Walkthrough video
+    </h2>
+    <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-lg dark:border-gray-medium/30">
+      <iframe
+        src={project.video}
+        title={`${project.title || project.category} walkthrough`}
+        allow="autoplay; fullscreen"
+        allowFullScreen
+        className="aspect-video max-h-[360px] w-full border-0"
+      />
+    </div>
+  </FadeIn>
+)}
 
         {/* Before & After */}
         <div className="mt-8 space-y-4">
           {project.before && (
             <FadeIn>
               <Callout>
-                <p className="font-bold text-base-text">Before</p>
+                <p className="font-bold text-base-text">Before automation</p>
                 <p className="mt-1 text-muted-text">{project.before}</p>
               </Callout>
             </FadeIn>
@@ -132,7 +151,7 @@ export default function ProjectPage() {
           {project.after && (
             <FadeIn>
               <Callout accent>
-                <p className="font-bold text-base-text">After</p>
+                <p className="font-bold text-base-text">After automation</p>
                 <p className="mt-1 text-base-text/90">{project.after}</p>
               </Callout>
             </FadeIn>
@@ -142,8 +161,10 @@ export default function ProjectPage() {
         {/* What it does */}
         {project.whatItDoes?.length > 0 && (
           <FadeIn className="mt-10 space-y-3">
-            <h2 className="text-2xl font-bold text-base-text">What it does</h2>
-            <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-muted-text">
+            <h2 className="text-lg font-bold tracking-tight text-base-text sm:text-xl">
+              What happens automatically
+            </h2>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-text sm:text-base">
               {project.whatItDoes.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -152,22 +173,56 @@ export default function ProjectPage() {
         )}
 
         {/* How it's built */}
-        {(project.howItsBuilt || project.workflowImage) && (
+        {(project.howItsBuilt || project.workflowImage || project.workflowImages?.length > 0) && (
           <FadeIn className="mt-10 space-y-4">
-            <h2 className="text-2xl font-bold text-base-text">How it&apos;s built</h2>
-            {project.workflowImage && (
+            <h2 className="text-lg font-bold tracking-tight text-base-text sm:text-xl">
+              How it&apos;s built
+            </h2>
+
+            {/* Multiple workflow images (2-column grid on tablets/desktop, 1 column on phones) */}
+            {project.workflowImages?.length > 0 && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {project.workflowImages.map((item, idx) => {
+                  const src = typeof item === "string" ? item : item.src;
+                  const caption = typeof item === "string" ? null : item.caption;
+
+                  return (
+                    <figure
+                      key={idx}
+                      className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-md dark:border-gray-medium/30"
+                    >
+                      <img
+                        src={src}
+                        alt={caption || `${project.title || project.category} step ${idx + 1}`}
+                        loading="lazy"
+                        className="aspect-video w-full object-contain bg-surface/50 p-2"
+                      />
+                      {caption && (
+                        <figcaption className="border-t border-black/10 px-4 py-2.5 text-xs text-muted-text dark:border-gray-medium/20">
+                          {caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Fallback for any project still using a single workflowImage */}
+            {!project.workflowImages?.length && project.workflowImage && (
               <div className="overflow-hidden rounded-2xl border border-black/15 bg-card shadow-md dark:border-gray-medium/30">
                 <img
                   src={project.workflowImage}
-                  alt={`${project.title} workflow`}
+                  alt={`${project.title || project.category} workflow`}
                   loading="lazy"
                   className="max-h-[280px] w-full object-contain"
                 />
               </div>
             )}
+
             {project.howItsBuilt && (
               <Callout>
-                <p className="text-base-text">{project.howItsBuilt}</p>
+                <p className="text-sm text-base-text sm:text-base">{project.howItsBuilt}</p>
               </Callout>
             )}
           </FadeIn>
