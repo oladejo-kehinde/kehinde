@@ -1,7 +1,7 @@
 import projectImg1 from '../assets/Calm-waters.png'; 
 import projectImg2 from '../assets/CleanSpace.png';
 import projectImg3 from '../assets/invoice.jpeg';
-import projectImg4 from '../assets/MR-B.jpeg';
+import projectImg4 from '../assets/palm-groove.jpeg';
 import projectImg5 from '../assets/birthday.png'; 
 import projectImg6 from '../assets/verified-b2b.png';
 import spaIMG1 from '../assets/whatsapp-webhook.png'; // check path: use '../assets/whatsapp-webhook.png' if inside assets
@@ -11,7 +11,7 @@ import spaIMG4 from '../assets/payment-expired.png';
 import csIMG1 from '../assets/cleanspace-workflow.png';
 import csIMG2 from '../assets/contact-workflow.png';
 import csIMG3 from '../assets/booking-confirmation.png';
-
+import pGIMG1 from '../assets/palm-grooveIMG.png';
 
 export const projects = [
   {
@@ -92,19 +92,20 @@ export const projects = [
     category: "PROPERTY ENQUIRIES",
     description: "Manages high volumes of property inquiries, helping agents save time, respond faster, and track potential buyers and renters more easily.",
     image: projectImg4, // MR-B.jpeg
-    video: null,
-    workflowImage: null,
-    liveLink: null,
-    before: "Property enquiries arrive from potential buyers and renters, making it difficult for agents to keep track of requests, respond promptly and manage interested prospects.",
-    after: "Enquiries are collected and organised in one place, customers receive automatic responses and agents are notified about new prospects.",
-    whatItDoes: [
-      "Captures property enquiries through an online form.",
-      "Stores customer and property information in Airtable.",
-      "Sends automatic acknowledgement emails.",
-      "Notifies the relevant agents through Slack.",
-      "Keeps enquiry records organised for follow-up.",
+    video: "https://drive.google.com/file/d/1AgMCCMSFc8lqk6zB6nDekOSc6ziEC-oD/preview",
+    workflowImages: [
+      { src: pGIMG1, caption: "Palm Grove Properties workflow" },
     ],
-    howItsBuilt: "Tools used: Tally, Make.com, Airtable, Gmail and Slack.",
+    liveLink: "https://tally.so/r/aONkGZ",
+    before: "Palm Grove Properties handles 120 monthly property enquiries manually across four agents. Copying form details into spreadsheets, writing replies, and routing leads by hand, causing slow responses and missed follow-ups.",
+    after: "Enquiries submitted via Form are automatically organized in Airtable, acknowledged by email, and routed to the right agent for fast follow-up.",
+    whatItDoes: [
+  "Captures incoming property enquiries from Tally form (https://tally.so/r/aONkGZ).",
+  "Routes submission data through Make.com to extract and organize customer and property details.",
+  "Saves structured enquiry records in Airtable for clean tracking and follow-up.",
+  "Sends an automatic email response to the prospect.",
+  "Alerts the relevant agents with lead details so they can follow up promptly.",
+],
   },
 
   {
