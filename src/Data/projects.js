@@ -1,9 +1,10 @@
 import projectImg1 from '../assets/Calm-waters.png'; 
 import projectImg2 from '../assets/CleanSpace.png';
-import projectImg3 from '../assets/invoice.jpeg';
-import projectImg4 from '../assets/palm-groove.jpeg';
-import projectImg5 from '../assets/birthday.png'; 
-import projectImg6 from '../assets/verified-b2b.png';
+import projectImg3 from '../assets/northstar.jpeg';
+import projectImg4 from '../assets/invoice.jpeg';
+import projectImg5 from '../assets/palm-groove.jpeg';
+import projectImg6 from '../assets/birthday.png'; 
+import projectImg7 from '../assets/verified-b2b.png';
 import spaIMG1 from '../assets/whatsapp-webhook.png'; // check path: use '../assets/whatsapp-webhook.png' if inside assets
 import spaIMG2 from '../assets/payment.png';
 import spaIMG3 from '../assets/appointment-reminder.png';
@@ -12,6 +13,8 @@ import csIMG1 from '../assets/cleanspace-workflow.png';
 import csIMG2 from '../assets/contact-workflow.png';
 import csIMG3 from '../assets/booking-confirmation.png';
 import pGIMG1 from '../assets/palm-grooveIMG.png';
+import ntIMG from '../assets/northstar-workflow.png'; // check path: use '../assets/northstar-track.png' if inside assets
+
 
 export const projects = [
   {
@@ -66,11 +69,40 @@ export const projects = [
   },
 
   {
-    id: 3,
-    slug: "project-three",
+  id: 3,
+  slug: "project-three",
+  category: "LEAD QUALIFICATION",
+  description: "Helps sales teams identify promising business leads, organise incoming inquiries and connect qualified prospects with the right team.",
+  image: projectImg3, // northstar.jpeg
+  video: "https://drive.google.com/file/d/1_ylhTFk8pjuT1oGjVISGS-U37pvtCqGQ/preview",
+  workflowImages: [
+    { src: ntIMG, caption: "Northstar Track lead workflow" },
+  ],
+  liveLink: "https://northstar-track-company.lovable.app",
+
+  before: "Every inquiry had to be reviewed manually to determine whether the sender was a genuine business with a fleet worth pursuing. This made it time-consuming to assess leads, update records, notify the team and respond to potential prospects.",
+
+  after: "Each inquiry is reviewed and scored automatically. Lead details are saved in HubSpot, the team receives a Slack notification, and qualified prospects receive an email inviting them to book a call.",
+
+  whatItDoes: [
+    "Collects inquiries submitted through the Northstar Track website.",
+    "Reviews email addresses, company details, fleet size and inquiry messages.",
+    "Uses AI to summarise inquiries and classify leads as High Fit, Medium Fit or Low Fit.",
+    "Saves lead information in HubSpot.",
+    "Notifies the team through Slack when a new lead comes in.",
+    "Sends qualified prospects a personalised email with a link to book a 15-minute walkthrough."
+  ],
+
+  howItsBuilt: "Lovable, n8n, HubSpot, Slack, Gmail."
+
+},
+
+  {
+    id: 4,
+    slug: "project-four",
     category: "CLIENT BILLING",
     description: "Simplifies client onboarding by generating and emailing invoices automatically.",
-    image: projectImg3, // invoice.jpeg
+    image: projectImg4, // invoice.jpeg
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -87,11 +119,11 @@ export const projects = [
   },
 
   {
-    id: 4,
-    slug: "project-four",
+    id: 5,
+    slug: "project-five",
     category: "PROPERTY ENQUIRIES",
     description: "Manages high volumes of property inquiries, helping agents save time, respond faster, and track potential buyers and renters more easily.",
-    image: projectImg4, // MR-B.jpeg
+    image: projectImg5, // MR-B.jpeg
     video: "https://drive.google.com/file/d/1AgMCCMSFc8lqk6zB6nDekOSc6ziEC-oD/preview",
     workflowImages: [
       { src: pGIMG1, caption: "Palm Grove Properties workflow" },
@@ -109,11 +141,11 @@ export const projects = [
   },
 
   {
-    id: 5,
+    id: 6,
     slug: "community-birthday-reminder",
     category: "COMMUNITY MANAGEMENT",
     description: "Keeps community managers informed about members' upcoming birthdays.",
-    image: projectImg5, // birthday.png
+    image: projectImg6, // birthday.png
     video: null,
     workflowImage: null,
     liveLink: null,
@@ -129,11 +161,11 @@ export const projects = [
   },
 
   {
-    id: 6,
-    slug: "project-six",
+    id: 7,
+    slug: "project-seven",
     category: "BUSINESS RESEARCH · B2B OUTREACH",
     description: "Creates accurate, organized contact lists to help businesses reach the right decision makers and improve sales outreach.",
-    image: projectImg6, // verified-b2b.png
+    image: projectImg7, // verified-b2b.png
     video: null,
     workflowImage: null,
     liveLink: null,
