@@ -71,7 +71,7 @@ export const projects = [
   {
   id: 3,
   slug: "project-three",
-  category: "LEAD QUALIFICATION",
+  category: "B2B LEAD QUALIFICATION",
   description: "Helps sales teams identify promising business leads, organise incoming inquiries and connect qualified prospects with the right team.",
   image: projectImg3, // northstar.jpeg
   video: "https://drive.google.com/file/d/1_ylhTFk8pjuT1oGjVISGS-U37pvtCqGQ/preview",
